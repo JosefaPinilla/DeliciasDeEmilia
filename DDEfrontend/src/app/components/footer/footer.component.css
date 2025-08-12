@@ -1,0 +1,109 @@
+:root {
+  --navbar-bg: #000000;
+  --text-color: #f5f5dc;
+  --accent-color: #dec55d;
+}
+
+.footer {
+  background-color: var(--accent-color);
+  color: #000000;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  padding: 1.2rem 1rem; 
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-areas: "social logo nav" "copyright copyright copyright";
+  gap: 1rem;
+}
+
+/* Nuevas reglas para las áreas de la grilla */
+.footer section:nth-child(1) { grid-area: social; }
+.footer section:nth-child(2) { grid-area: logo; }
+.footer section:nth-child(3) { grid-area: nav; }
+.copyright {
+  grid-area: copyright;
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 1.25rem;
+}
+
+/* Estilo de las secciones con bordes y alineación vertical */
+.footer section {
+  text-align: center;
+  padding: 0 1rem;
+  border-right: 1px solid rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Elimina el borde de la última sección */
+.footer section:last-of-type {
+  border-right: none;
+}
+
+/* Estilo de los iconos sociales */
+.social-icons {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Esto centra los íconos horizontalmente */
+}
+
+.social-icons a {
+  color: #000000;
+  font-size: 1.3rem;
+  margin: 0.6rem 0;
+  text-decoration: none;
+}
+
+/* Estilo del logo */
+.logo img {
+  width: 220px;
+  height: auto;
+  margin-bottom: 0;
+}
+
+/* Estilo de los enlaces de navegación */
+.nav-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-links li {
+  margin-bottom: 0.75rem;
+}
+
+.nav-links a {
+  color: #000000;
+  text-decoration: none;
+  font-size: 1.3rem; 
+  transition: text-shadow 0.3s ease;
+  margin: 0.6rem 0;
+}
+
+.nav-links a:hover {
+  text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Responsividad para pantallas pequeñas */
+@media (max-width: 768px) {
+  .footer {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "social"
+      "logo"
+      "nav"
+      "copyright";
+  }
+
+  .footer section {
+    border-right: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+  }
+  
+  .footer section:last-of-type {
+    border-bottom: none;
+  }
+}

@@ -1,102 +1,142 @@
 :root {
-    --navbar-bg: #000000;       /* negro */
-    --text-color: #f5f5dc;      /* beige claro */
-    --accent-color: #dec55d;    /* dorado */
+  --navbar-bg: #000000;
+  --text-color: #f5f5dc;
+  --accent-color: #dec55d;
 }
 
 .navbar {
-    background-color: var(--navbar-bg);
-    color: var(--text-color);
-    padding: 1rem 0; /* más alto: 3rem arriba y abajo */
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-    font-family: 'Playfair Display', serif; /* fuente elegante para toda la navbar */
-    font-style: italic; /* estilo cursiva */
-    border-bottom: 1px solid var(--accent-color);
+  background-color: var(--navbar-bg);
+  padding: 1rem 0;
+  position: relative;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  border-bottom: 1px solid var(--accent-color);
 }
 
 .navbar .container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 100%;
-    margin: 0 auto;
-    padding: 0 3rem;
-    margin-left: 6%;
-    margin-right: 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 3rem;
+  margin-left: 6%;
+  margin-right: 6%;
 }
 
 .logo img {
-  height: 115px; /* ajusta la altura que quieras */
-  width: auto;  /* mantiene proporción */
+  height: 115px;
+  /* ajusta la altura que quieras */
+  width: auto;
+  /* mantiene proporción */
   display: block;
 }
 
+.nav-links {
+  flex-grow: 1;
+  /* Esto hace que el contenedor de los enlaces ocupe el espacio disponible */
+  display: flex;
+  justify-content: center;
+  /* Centra los enlaces dentro de su propio contenedor */
+}
+
 .nav-links ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    gap: 4rem; /* más espacio entre links */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 4rem;
+  /* más espacio entre links */
 }
 
 .nav-links a {
-    color: var(--text-color);
-    text-decoration: none;
-    font-size: 1.3rem; /* un poco más grande */
-    font-weight: 200; 
-    transition: color 0.3s ease;
-    font-family: inherit; /* hereda Playfair Display */
-    font-style: italic; /* cursiva también en los links */
+  color: var(--text-color);
+  text-decoration: none;
+  font-size: 1.3rem;
+  /* un poco más grande */
+  font-weight: 200;
+  transition: color 0.3s ease;
+  font-family: inherit;
+  /* hereda Playfair Display */
+  font-style: italic;
+  /* cursiva también en los links */
 }
 
 .nav-links a:hover,
 .nav-links a.active {
-    color: var(--accent-color);
-    font-weight: 600; /* un poco más grueso al hover o activo */
+  color: var(--accent-color);
+  font-weight: 600;
+  /* un poco más grueso al hover o activo */
+}
+
+/* Estilos para los íconos de redes sociales */
+.social-icons {
+  display: flex;
+  gap: 1.5rem;
+  /* Espacio entre los íconos */
+  align-items: center;
+}
+
+.social-icons a {
+  color: var(--text-color);
+  /* El color del ícono lo controlas aquí */
+  font-size: 1.5rem;
+  /* Y el tamaño lo controlas aquí */
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: var(--accent-color);
+  /* Cambia de color al pasar el ratón */
 }
 
 .menu-toggle {
-    display: none;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 0;
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
 }
 
 .menu-toggle .bar {
-    display: block;
-    width: 30px;
-    height: 4px;
-    background-color: var(--text-color);
-    margin: 6px auto;
-    transition: all 0.3s ease-in-out;
+  display: block;
+  width: 30px;
+  height: 4px;
+  background-color: var(--text-color);
+  margin: 6px auto;
+  transition: all 0.3s ease-in-out;
 }
 
 @media (max-width: 768px) {
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background-color: var(--navbar-bg);
-        padding: 1rem 0;
-        text-align: center;
-    }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--navbar-bg);
+    padding: 1rem 0;
+    text-align: center;
+  }
 
-    .nav-links.active {
-        display: block;
-    }
+  .nav-links.active {
+    display: block;
+  }
 
-    .nav-links ul {
-        flex-direction: column;
-        gap: 1rem;
-    }
+  .nav-links ul {
+    flex-direction: column;
+    gap: 1rem;
+  }
 
-    .menu-toggle {
-        display: block;
-    }
+  .social-icons {
+    display: none;
+    /* Oculta los íconos en pantallas pequeñas */
+  }
+
+  .menu-toggle {
+    display: block;
+  }
 }
